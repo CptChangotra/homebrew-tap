@@ -14,10 +14,10 @@ cask "previewplusplus" do
 
   postflight_steps do
     system_command "/usr/bin/xattr",
-                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/Preview++.app"],
+                   args:         ["-dr", "com.apple.quarantine", "#{config.appdir}/Preview++.app"],
                    must_succeed: false
     system_command "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
-                   args:         ["-f", "#{appdir}/Preview++.app"],
+                   args:         ["-f", "#{config.appdir}/Preview++.app"],
                    must_succeed: false
     system_command "/System/Library/CoreServices/pbs",
                    args:         ["-update"],
