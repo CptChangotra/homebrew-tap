@@ -12,6 +12,18 @@ cask "previewplusplus" do
   app "Preview++.app"
   binary "#{appdir}/Preview++.app/Contents/MacOS/ppp"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/Preview++.app"],
+                   must_succeed: false
+    system_command "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
+                   args:         ["-f", "#{appdir}/Preview++.app"],
+                   must_succeed: false
+    system_command "/System/Library/CoreServices/pbs",
+                   args:         ["-update"],
+                   must_succeed: false
+  end
+
   uninstall quit: "com.previewplusplus.app"
 
   zap trash: [
@@ -21,8 +33,8 @@ cask "previewplusplus" do
   ]
 
   caveats <<~EOS
-    Preview++ is distributed unsigned (ad-hoc signed). Install with `--no-quarantine`
-    (or run `xattr -dr com.apple.quarantine /Applications/Preview++.app` after install)
-    so Gatekeeper allows launching Preview++.app directly.
+    Preview++ is distributed unsigned (ad-hoc signed). Quarantine attributes were
+    cleared automatically during installation so you can launch Preview++.app directly
+    and use Finder → Services → "Open in Preview++" for PDF and Markdown files.
   EOS
 end
