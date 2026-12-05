@@ -7,21 +7,20 @@ cask "previewplusplus" do
   desc "Minimal, independent-first macOS PDF editor, Markdown workspace, EPUB & image viewer"
   homepage "https://github.com/CptChangotra/PreviewPlusPlus"
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Preview++.app"
   binary "#{appdir}/Preview++.app/Contents/MacOS/ppp"
 
   postflight do
-    # Clear Apple Gatekeeper quarantine attribute for ad-hoc signed community builds
     system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Preview++.app"],
+                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/Preview++.app"],
                    must_succeed: false
     system_command "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
-                   args: ["-f", "#{appdir}/Preview++.app"],
+                   args:         ["-f", "#{appdir}/Preview++.app"],
                    must_succeed: false
     system_command "/System/Library/CoreServices/pbs",
-                   args: ["-update"],
+                   args:         ["-update"],
                    must_succeed: false
   end
 
