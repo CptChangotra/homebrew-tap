@@ -1,10 +1,10 @@
 cask "previewplusplus" do
-  version "0.2.1"
-  sha256 "f92bd9d172ff2076cd86e04c44180f0a5a7a79c9e728e099ad66dea2d9836de0"
+  version "0.4.0"
+  sha256 "d35994959b7423cabf601c71e54fb5de8a3ea9e392828320d3349a5bcd04e3cf"
 
   url "https://github.com/CptChangotra/PreviewPlusPlus/releases/download/v#{version}/PreviewPlusPlus-v#{version}-macos.zip"
   name "Preview++"
-  desc "Minimal, independent-first macOS PDF editor, Markdown workspace, EPUB & image viewer"
+  desc "Minimal, independent-first PDF editor, Markdown workspace, EPUB & image viewer"
   homepage "https://github.com/CptChangotra/PreviewPlusPlus"
 
   depends_on macos: :sequoia
@@ -12,16 +12,17 @@ cask "previewplusplus" do
   app "Preview++.app"
   binary "#{appdir}/Preview++.app/Contents/MacOS/ppp"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/Preview++.app"],
-                   must_succeed: false
-    system_command "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
-                   args:         ["-f", "#{appdir}/Preview++.app"],
-                   must_succeed: false
-    system_command "/System/Library/CoreServices/pbs",
-                   args:         ["-update"],
-                   must_succeed: false
+  postflight_steps do
+    # Clear Apple Gatekeeper quarantine attribute for ad-hoc signed community builds
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Preview++.app"],
+        must_succeed: false
+    run "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
+        args:         ["-f", "{{appdir}}/Preview++.app"],
+        must_succeed: false
+    run "/System/Library/CoreServices/pbs",
+        args:         ["-update"],
+        must_succeed: false
   end
 
   uninstall quit: "com.previewplusplus.app"
