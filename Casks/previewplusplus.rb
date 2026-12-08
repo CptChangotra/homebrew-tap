@@ -2,7 +2,9 @@ cask "previewplusplus" do
   version "1.1.1"
   sha256 "01d70a1cc75c0aaa1e10caf75a619a99527439225611426518c17fe32788219d"
 
-  url "https://github.com/CptChangotra/PreviewPlusPlus/releases/download/v#{version}/PreviewPlusPlus-v#{version}-macos.zip"
+  # GitHub hosts the v1.1.1 archive on the v1.1.0 release.
+  release_tag = { "1.1.1" => "v1.1.0" }.fetch(version.to_s, "v#{version}")
+  url "https://github.com/CptChangotra/PreviewPlusPlus/releases/download/#{release_tag}/PreviewPlusPlus-v#{version}-macos.zip"
   name "Preview++"
   desc "Native Swift 6 PDF editor, Markdown/LaTeX workspace, EPUB & image viewer"
   homepage "https://github.com/CptChangotra/PreviewPlusPlus"
