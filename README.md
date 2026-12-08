@@ -4,7 +4,7 @@ Official Homebrew tap for [**Preview++**](https://github.com/CptChangotra/Previe
 
 ## Requirements
 
-- **macOS 15.0 (Sequoia)** or newer (Universal binary for Apple Silicon & Intel)
+- **macOS 26.0 (Tahoe)** or newer (Universal binary for Apple Silicon & Intel)
 - [Homebrew](https://brew.sh)
 
 ## Install
