@@ -12,8 +12,8 @@ cask "camp" do
   app "CAMP.app"
   binary "#{appdir}/CAMP.app/Contents/MacOS/camp"
   bash_completion "#{appdir}/CAMP.app/Contents/Resources/completions/camp.bash"
-  fish_completion "#{appdir}/CAMP.app/Contents/Resources/completions/camp.fish"
   zsh_completion "#{appdir}/CAMP.app/Contents/Resources/completions/_camp"
+  fish_completion "#{appdir}/CAMP.app/Contents/Resources/completions/camp.fish"
 
   postflight_steps do
     # Clear Apple Gatekeeper quarantine attribute for ad-hoc signed community builds
