@@ -1,8 +1,10 @@
 cask "camp" do
-  version "0.1.1"
-  sha256 "90f28241574a543733324affb8b62a68100676da8670513d103048db9a8d5932"
+  version "0.1.1,2"
+  sha256 "0f43b5c1e04950d9426c350c1a7bdc6ca682523fc1bdfb493c5d94f5fed366c0"
 
-  url "https://github.com/CptChangotra/CAMP/releases/download/v#{version}/camp-#{version}-macos.zip"
+  # A second build of a version, such as "0.1.1,2", is on the same release.
+  build = version.csv.second ? "-build#{version.csv.second}" : ""
+  url "https://github.com/CptChangotra/CAMP/releases/download/v#{version.csv.first}/camp-#{version.csv.first}#{build}-macos.zip"
   name "CAMP"
   desc "Limits and live sessions of your coding agents, in the menu bar"
   homepage "https://github.com/CptChangotra/CAMP"
