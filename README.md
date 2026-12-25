@@ -1,58 +1,51 @@
-# Homebrew Tap for Preview++
+# CptChangotra's Homebrew Tap
 
-Official Homebrew tap for [**Preview++**](https://github.com/CptChangotra/PreviewPlusPlus) — a native, minimalist, independent-first macOS document workspace for PDFs, Markdown notes, EPUBs, and images.
+Homebrew casks for my macOS apps.
 
-## Requirements
+| Cask | What it is | Needs | Source |
+| --- | --- | --- | --- |
+| `camp` | **CAMP**: limits and live sessions of your coding agents, in the menu bar and the terminal | macOS 12 or newer | [CAMP](https://github.com/CptChangotra/CAMP) |
+| `previewplusplus` | **Preview++**: a native, minimalist workspace for PDFs, Markdown notes, EPUBs and images | macOS 26 (Tahoe) or newer | [PreviewPlusPlus](https://github.com/CptChangotra/PreviewPlusPlus) |
 
-- **macOS 26.0 (Tahoe)** or newer (Universal binary for Apple Silicon & Intel)
-- [Homebrew](https://brew.sh)
+Both run on Apple Silicon and Intel. You need [Homebrew](https://brew.sh).
 
 ## Install
 
-Install in a single command:
+### CAMP
 
 ```zsh
+brew trust --cask cptchangotra/tap/camp
+brew install --cask cptchangotra/tap/camp
+```
+
+You get `/Applications/CAMP.app`, the `camp` command, and its completions for zsh, bash and fish.
+
+### Preview++
+
+```zsh
+brew trust --cask cptchangotra/tap/previewplusplus
 brew install --cask cptchangotra/tap/previewplusplus
 ```
 
-Or tap first, then install:
+You get `/Applications/Preview++.app`, the `ppp` command, and the Finder service **Right-Click PDF / `.md` → Services → Open in Preview++**.
 
-```zsh
-brew tap cptchangotra/tap
-brew install --cask previewplusplus
-```
-
-### What Gets Installed
-
-- `/Applications/Preview++.app`
-- `ppp` CLI companion binary linked into your Homebrew `bin` directory (`ppp --help`)
-- Finder context service: **Right-Click PDF / `.md` → Services → Open in Preview++**
-
-> **Unsigned Build / Quarantine Note:** Preview++ is distributed ad-hoc signed without a paid Apple Developer certificate. The Cask automatically clears macOS Gatekeeper quarantine attributes (`com.apple.quarantine`) during installation so it opens smoothly.
+> **Unsigned builds:** both apps are ad-hoc signed, without a paid Apple Developer certificate. The casks clear the macOS quarantine attribute (`com.apple.quarantine`) during installation, so they open normally.
 
 ## Upgrade
 
 ```zsh
 brew update
+brew upgrade --cask camp
 brew upgrade --cask previewplusplus
 ```
 
 ## Uninstall
 
-Keep preferences and workspace database:
+Keep your settings and data:
 
 ```zsh
+brew uninstall --cask camp
 brew uninstall --cask previewplusplus
 ```
 
-Remove app, preferences, and local Application Support data:
-
-```zsh
-brew uninstall --cask --zap previewplusplus
-```
-
-## Available Casks
-
-| Cask | Description | Source |
-| --- | --- | --- |
-| `previewplusplus` | Minimal, independent-first macOS PDF editor, Markdown workspace, EPUB & image viewer | [PreviewPlusPlus](https://github.com/CptChangotra/PreviewPlusPlus) |
+Remove them as well with `--zap`, for example `brew uninstall --cask --zap camp`. If you connected CAMP to a tool, disconnect it first, for example with `camp setup claude --remove`.
