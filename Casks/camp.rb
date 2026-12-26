@@ -1,6 +1,6 @@
 cask "camp" do
-  version "0.2.0"
-  sha256 "e1413167d223ab4bb5c0deab64e2f11f0bdfeb52b4c9a1af3b54f757ec3fa2f0"
+  version "0.3.0"
+  sha256 "c710f234e2c93a0054fd22946bafbfc40b2cf12c5f6c6c6195a32764cfee075f"
 
   # A second build of a version, such as "0.1.1,2", is on the same release.
   build = version.csv.second ? "-build#{version.csv.second}" : ""
